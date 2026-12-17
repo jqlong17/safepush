@@ -1,0 +1,5 @@
+/target
+.DS_Store
+*.bak
+*-poster-3x4*
+!assets/

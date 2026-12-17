@@ -1,0 +1,27 @@
+[package]
+name = "safepush"
+version = "0.1.0"
+edition = "2021"
+description = "Zero-Config Global Git Pre-Push Guard for Secrets, Personal Privacy & AI Leaks"
+license = "MIT"
+repository = "https://github.com/jqlong17/safepush"
+keywords = ["cli", "git", "security", "secrets", "privacy"]
+categories = ["command-line-utilities", "development-tools"]
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock", "std", "serde"] }
+clap = { version = "4.5", features = ["derive", "env"] }
+dirs = "6.0"
+regex = "1.11"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+walkdir = "2.5"
+
+[dev-dependencies]
+tempfile = "3.15"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
